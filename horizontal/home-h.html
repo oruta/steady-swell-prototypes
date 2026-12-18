@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steady Swell · Color prototype (horizontal)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Rubik+Mono+One&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap"><style>*{box-sizing:border-box}
+html,body{margin:0;background:#FBF4E6;color:#1B2A3A;font-family:'Inter',system-ui,sans-serif}
+a{color:inherit}
+.disp{font-family:'Rubik Mono One',sans-serif;font-weight:400;text-transform:uppercase}
+.hd{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;margin:0;line-height:1.05}
+.h2{font-size:clamp(30px,3.2vw,44px)}
+.lbl{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;white-space:nowrap;border:0;cursor:pointer;font-size:15px}
+.btn-o{background:#C2491A;color:#fff}
+.btn-c{background:#FBF4E6;color:#1B2A3A}
+.vbox{position:relative;overflow:hidden;container-type:size;background:#2368B8}
+.vbox iframe{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);transform:translate(-50%,-50%);border:0;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(27,42,58,.78) 0,rgba(27,42,58,.35) 30%,rgba(27,42,58,0) 55%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 32px;transition:background .3s,color .3s;color:#FBF4E6}
+nav.bar{background:#FBF4E6;color:#1B2A3A;box-shadow:0 1px 0 rgba(27,42,58,.08)}
+nav .links{display:flex;align-items:center;gap:22px}
+nav .links a.t{font-family:'Rubik Mono One',sans-serif;font-size:13px;text-decoration:none;text-transform:uppercase;padding:12px 4px}
+nav .logo{position:relative;display:block;height:44px;width:192px}
+nav .logo img{position:absolute;left:0;top:0;height:44px;width:auto;transition:opacity .3s}
+nav .lc{opacity:0} nav.bar .lc{opacity:1} nav.bar .lw{opacity:0}
+nav.hide-logo .logo img{opacity:0!important}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{display:flex;width:max-content;animation:tick 45s linear infinite;align-items:center}
+.ticker img{height:64px;width:auto;margin-right:90px;display:block}
+@media (prefers-reduced-motion:reduce){.ticker{animation:none}}
+.dot{width:44px;height:44px;border-radius:999px;border:2px solid #fff;cursor:pointer;background:transparent;padding:0}
+.dot.on{background:#fff}
+.tile{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;display:block;transition:opacity .3s}
+.tile .cap{position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:4px}
+.chip{font:600 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;border:2px solid #1B2A3A;cursor:pointer;background:#fff;color:#1B2A3A}
+.chip.on{background:#1B2A3A;color:#fff}
+#stage{position:fixed;inset:0;overflow:hidden}
+#track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform}
+.panel{flex:0 0 auto;height:100%}
+#line{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(27,42,58,.15);z-index:30}
+#line i{display:block;height:100%;width:0;background:#C2491A}
+nav .logo{width:44px!important}nav .logo img{height:44px;width:44px}nav .btn{font-family:'Rubik Mono One',sans-serif;font-weight:400;font-size:13px;text-transform:uppercase;padding:14px 22px}nav .links a.t{font-size:13px}nav.onveil{color:#1B2A3A}</style></head>
+<body>
+<nav id="nav" aria-label="Main"><a class="logo" href="home-h.html" aria-label="Steady Swell Productions, home"><img id="navMark" src="img/mark-color.png" alt=""></a>
+<div class="links"><a class="t" href="stories-h.html">Stories</a><a class="btn btn-o" href="mailto:productions@steadyswell.com?subject=Let%E2%80%99s%20grab%20coffee&body=Hi%20Steady%20Swell%2C%20here%20is%20a%20bit%20about%20our%20story%3A%20">Grab coffee</a></div></nav><main id="stage"><div id="track"><section class="panel" aria-label="Opening reel" style="width:100vw;position:relative;overflow:hidden;background:#2368B8">
+<div id="heroVid" class="vbox" data-vimeo="1152714927" data-h="710028f0af" data-clip="reel-loop.mp4" data-poster="reel-poster.jpg" data-auto="1" data-title="Steady Swell reel" style="position:absolute;inset:0"></div>
+<div class="shade"></div>
+<div id="veil" aria-hidden="true" style="position:absolute;inset:0;background:#FBF4E6;opacity:.86;pointer-events:none"></div>
+<p id="introName" style="position:absolute;left:0;right:0;top:calc(42% + 96px);margin:0;text-align:center;font-family:'Rubik Mono One',sans-serif;font-size:clamp(12px,2vw,25px);line-height:1.2;color:#1B2A3A;pointer-events:none">Steady Swell Productions</p>
+<div style="position:absolute;left:56px;right:56px;bottom:48px;display:flex;flex-direction:column;align-items:center;gap:20px;color:#FBF4E6">
+<div style="align-self:stretch;border-top:2px solid rgba(251,244,230,.6)"></div>
+<p aria-live="polite" style="margin:0;white-space:nowrap;font-family:'Rubik Mono One',sans-serif;font-size:clamp(12px,2vw,25px);line-height:1.2">Good stories. Good <span style="display:inline-block;width:13ch;text-align:center;border-bottom:3px solid #FFC857"><span id="word" style="display:inline-block;color:#FFC857;transition:opacity .3s,transform .3s">people</span></span>. Doing good things.</p>
+</div></section><section id="featured" class="panel" style="width:34vw;min-width:340px;background:#1B2A3A;color:#FBF4E6;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 56px"><h2 class="hd" style="font-size:clamp(34px,3.6vw,54px)">Featured stories →</h2></section><article class="panel" style="width:100vw;position:relative;overflow:hidden;background:#154A8A;color:#fff">
+<div class="vbox" data-vimeo="1064780609" data-clip="bailey-still.jpg" data-poster="bailey-still.jpg" data-title="Bailey Wilson" style="position:absolute;inset:0;background:#154A8A"></div>
+<div class="shade"></div>
+<div style="position:absolute;left:56px;right:56px;bottom:48px;border-top:1.5px solid rgba(255,255,255,.55);padding-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+<span class="lbl">APU Cultivating Impact</span>
+<h3 class="disp" style="margin:0;font-size:clamp(28px,4.6vw,64px);line-height:.95">Bailey Wilson</h3><span style="font-size:17px;max-width:640px">An APU alum putting what her professors taught her to work, leading her growing açaí bowl company, Bondi Bowls.</span>
+<a class="btn btn-c" href="case.html?s=0&amp;from=h" style="margin-top:6px">Watch Bailey’s story →</a></div></article><article class="panel" style="width:100vw;position:relative;overflow:hidden;background:#154A8A;color:#fff">
+<div class="vbox" data-vimeo="1064771480" data-clip="erick-still.jpg" data-poster="erick-still.jpg" data-title="Erick Quintanilla" style="position:absolute;inset:0;background:#154A8A"></div>
+<div class="shade"></div>
+<div style="position:absolute;left:56px;right:56px;bottom:48px;border-top:1.5px solid rgba(255,255,255,.55);padding-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+<span class="lbl">APU Cultivating Impact</span>
+<h3 class="disp" style="margin:0;font-size:clamp(28px,4.6vw,64px);line-height:.95">Erick Quintanilla</h3><span style="font-size:17px;max-width:640px">An Azusa Pacific alum who has spent his career supporting underserved students through his band class.</span>
+<a class="btn btn-c" href="case.html?s=1&amp;from=h" style="margin-top:6px">Watch Erick’s story →</a></div></article><article class="panel" style="width:100vw;position:relative;overflow:hidden;background:#154A8A;color:#fff">
+<div class="vbox" data-vimeo="1064483110" data-clip="josh-still.jpg" data-poster="josh-still.jpg" data-title="Josh Holm" style="position:absolute;inset:0;background:#154A8A"></div>
+<div class="shade"></div>
+<div style="position:absolute;left:56px;right:56px;bottom:48px;border-top:1.5px solid rgba(255,255,255,.55);padding-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+<span class="lbl">APU Cultivating Impact</span>
+<h3 class="disp" style="margin:0;font-size:clamp(28px,4.6vw,64px);line-height:.95">Josh Holm</h3><span style="font-size:17px;max-width:640px">An APU alum building his own fashion brand, Castles &amp; Queens.</span>
+<a class="btn btn-c" href="case.html?s=2&amp;from=h" style="margin-top:6px">Watch Josh’s story →</a></div></article><section class="panel" style="width:34vw;min-width:340px;background:#1B2A3A;color:#FBF4E6;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 56px"><span class="lbl">More stories</span><a href="stories-h.html" class="hd" style="text-decoration:none;font-size:clamp(34px,3.6vw,54px)">See all stories →</a></section><section class="panel" aria-label="Trusted by" style="width:90vw;min-width:760px;background:#FBF4E6;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:120px 56px 72px;">
+<h2 class="hd h2">Trusted by</h2>
+<div style="overflow:hidden;padding:26px 0;border-top:1.5px solid #E9DFCB;border-bottom:1.5px solid #E9DFCB"><div class="ticker"><img src="img/logo-sapp.png" alt="Sapp Stories"><img src="img/logo-redlands.png" alt="University of Redlands"><img src="img/logo-osi.png" alt="Open Source Integrators"><img src="img/logo-ign.png" alt="IGN"><img src="img/logo-dude.png" alt="dude. be nice"><img src="img/logo-bdi.png" alt="BDI"><img src="img/logo-azusa.png" alt="Azusa Pacific University"><img src="img/logo-sapp.png" alt="" aria-hidden="true"><img src="img/logo-redlands.png" alt="" aria-hidden="true"><img src="img/logo-osi.png" alt="" aria-hidden="true"><img src="img/logo-ign.png" alt="" aria-hidden="true"><img src="img/logo-dude.png" alt="" aria-hidden="true"><img src="img/logo-bdi.png" alt="" aria-hidden="true"><img src="img/logo-azusa.png" alt="" aria-hidden="true"></div></div></section><section class="panel" aria-label="Client voices" style="width:100vw;position:relative;overflow:hidden;background:#2E8B74;color:#fff">
+<span class="lbl" style="position:absolute;top:110px;left:56px">Client voices · <span id="qNum">1</span> / 03</span>
+<div id="qWrap" style="position:absolute;left:56px;right:56px;top:50%;transform:translateY(-55%);max-width:1100px;transition:opacity .4s">
+<svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" style="display:block;margin-bottom:22px"><path d="M0 48V28C0 12 8 2 24 0v8c-8 2-12 8-12 16h12v24zm36 0V28c0-16 8-26 24-28v8c-8 2-12 8-12 16h12v24z" fill="rgba(255,255,255,.55)"></path></svg>
+<p id="quote" aria-live="polite" class="hd" style="font-size:clamp(30px,4.2vw,62px)"></p></div>
+<div style="position:absolute;left:56px;right:56px;bottom:48px;border-top:1.5px solid rgba(255,255,255,.55);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px">
+<div style="display:flex;align-items:center;gap:16px"><img id="qFace" src="img/face-nathan.png" alt="" style="width:64px;height:64px;border-radius:999px;display:block"><div style="display:flex;flex-direction:column;gap:4px"><strong id="qName" class="disp" style="font-size:18px">Nathan Ingalls</strong><span id="qRole" style="font-size:15px">Video Producer, BDI Agency</span></div></div>
+<div id="qDots" role="group" aria-label="Choose a quote" style="display:flex;gap:10px"><button type="button" class="dot" aria-label="Quote 1" aria-pressed="false"></button><button type="button" class="dot" aria-label="Quote 2" aria-pressed="false"></button><button type="button" class="dot" aria-label="Quote 3" aria-pressed="false"></button></div></div></section><section id="coffee" class="panel" style="width:66vw;min-width:600px;background:#C2491A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:96px 48px 64px;">
+<h2 class="hd" style="font-size:clamp(44px,5vw,76px)">Let's grab coffee.</h2>
+<p style="margin:0;font-size:19px">Tell Steady Swell your story.</p>
+<a class="btn btn-c disp" href="mailto:productions@steadyswell.com?subject=Let%E2%80%99s%20grab%20coffee&body=Hi%20Steady%20Swell%2C%20here%20is%20a%20bit%20about%20our%20story%3A%20" style="font-size:18px;padding:18px 32px">Grab coffee</a>
+<span style="font-size:15px">Email <a href="mailto:productions@steadyswell.com" style="color:#fff">productions@steadyswell.com</a> · or call <a href="tel:+16266885899" style="color:#fff">(626) 688-5899</a></span></section><section id="process" class="panel" style="background:#FFC857;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:110px 56px 72px"><h2 class="hd h2">Our process</h2>
+<div style="display:flex;gap:24px;align-items:stretch"><div style="flex:0 0 auto;width:min(300px,30vh);aspect-ratio:9/16;border-radius:24px;overflow:hidden;position:relative;background:#1B2A3A"><img src="img/bts-still.jpg" alt="A Steady Swell crew member setting up a camera" style="width:100%;height:100%;object-fit:cover;display:block"><span class="lbl" style="position:absolute;left:14px;bottom:12px;color:#fff;font-size:11px">Behind the scenes</span></div><div style="flex:0 0 380px;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<span class="disp" style="font-size:56px;line-height:1;color:#C2491A">1</span><strong class="hd" style="font-size:28px">Reach out</strong><span style="color:#4A5868;font-size:17px;line-height:1.5">Tell Steady Swell about your project.</span></div><div style="flex:0 0 380px;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<span class="disp" style="font-size:56px;line-height:1;color:#C2491A">2</span><strong class="hd" style="font-size:28px">Grab coffee</strong><span style="color:#4A5868;font-size:17px;line-height:1.5">Steady Swell listens until they fully understand your story.</span></div><div style="flex:0 0 380px;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<span class="disp" style="font-size:56px;line-height:1;color:#C2491A">3</span><strong class="hd" style="font-size:28px">Plan and shoot</strong><span style="color:#4A5868;font-size:17px;line-height:1.5">Steady Swell guides you through every step.</span></div><div style="flex:0 0 380px;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<span class="disp" style="font-size:56px;line-height:1;color:#C2491A">4</span><strong class="hd" style="font-size:28px">Bring it to life</strong><span style="color:#4A5868;font-size:17px;line-height:1.5">Your story, finished and ready to share.</span></div></div></section><footer class="panel" style="width:46vw;min-width:460px;background:#1B2A3A;color:#FBF4E6;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:120px 56px 72px;">
+<img src="img/mark-color.png" alt="Steady Swell Productions" style="height:52px;width:52px;align-self:flex-start">
+<p class="hd" style="font-size:26px;font-weight:700;max-width:520px">Good stories of good people doing good things.</p>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:16px"><a href="tel:+16266885899">(626) 688-5899</a><a href="mailto:productions@steadyswell.com">productions@steadyswell.com</a></div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;font-size:15px"><a href="https://www.instagram.com/steadyswellproductions/reels/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/steadyswell" target="_blank" rel="noopener">LinkedIn</a><a href="https://vimeo.com/steadyswell" target="_blank" rel="noopener">Vimeo</a></div></footer></div></main><div id="line" aria-hidden="true"><i></i></div>
+<script>(function(){
+function vurl(id,h,mode){var p=h?('h='+h+'&'):'';return 'https://player.vimeo.com/video/'+id+'?'+p+(mode==='loop'?'background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1':mode==='sound'?'autoplay=1&loop=1&muted=0&controls=0&title=0&byline=0&portrait=0&dnt=1':'autoplay=0&title=0&byline=0&portrait=0&dnt=1');}
+var vids=[].slice.call(document.querySelectorAll('[data-vimeo]'));
+function vpage(id,h){return 'https://vimeo.com/'+id+(h?'/'+h:'');}
+var HOVER=!(window.matchMedia&&matchMedia('(hover: none)').matches);
+function hydrate(){vids.forEach(function(el){if(el._f)return;el._f=1;var full=el.getAttribute('data-mode')==='full',clip=el.getAttribute('data-clip');
+  if(clip&&/\.jpg$/.test(clip)){var im=document.createElement('img');im.src='img/'+clip;im.alt=el.getAttribute('data-title')||'';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';el.insertBefore(im,el.firstChild);clip=null;}if(clip){var v=document.createElement('video');v.src='img/'+clip;v.poster='img/'+el.getAttribute('data-poster');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
+    v.setAttribute('aria-label',(el.getAttribute('data-title')||'Story')+' clip');v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';el.insertBefore(v,el.firstChild);
+    if(full||!HOVER||el.getAttribute('data-auto')){v.autoplay=true;v.play().catch(function(){});}
+    else{var host=el.closest('.tile,article,.panel')||el;host.addEventListener('mouseenter',function(){v.play().catch(function(){});});host.addEventListener('mouseleave',function(){v.pause();});host.addEventListener('focusin',function(){v.play().catch(function(){});});host.addEventListener('focusout',function(){v.pause();});}}
+  if(full){var w=document.createElement('div');w.style.cssText='position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1';
+    var a=document.createElement('a');a.className='btn btn-c';a.href=vpage(el.getAttribute('data-vimeo'),el.getAttribute('data-h'));a.target='_blank';a.rel='noopener';a.textContent='Watch the full film on Vimeo ↗';w.appendChild(a);
+    if(!clip){w.style.bottom='auto';w.style.top='50%';w.style.transform='translate(-50%,-50%)';}el.appendChild(w);}});}
+var W=['people','universities','non-profits','brands','organizations','companies'],wi=0,word=document.getElementById('word');
+if(word)setInterval(function(){word.style.opacity=0;word.style.transform='translateY(-8px)';setTimeout(function(){wi=(wi+1)%W.length;word.textContent=W[wi];word.style.transform='translateY(8px)';requestAnimationFrame(function(){word.style.opacity=1;word.style.transform='translateY(0)';});},300);},2600);
+var QS=[{"q": "Nelson\u2019s professionalism, clear communication, and attention to detail made the entire process very smooth.", "name": "Nathan Ingalls", "role": "Video Producer, BDI Agency", "face": "face-nathan.png"}, {"q": "I also appreciated the safe space they created to work in.", "name": "Justin Sapp", "role": "Founder, Sapp Stories", "face": "face-justin.png"}, {"q": "The end result was better than I imagined and I couldn\u2019t be happier with the results!", "name": "Mackenzie Ellis", "role": "Founder, Mackenzie James Co.", "face": "face-mackenzie.png"}];
+var qi=0,qEl=document.getElementById('quote'),qt;
+function setQ(i){if(!qEl)return;qi=i;var wrap=document.getElementById('qWrap');wrap.style.opacity=0;
+  setTimeout(function(){var q=QS[i];qEl.textContent='\u201C'+q.q+'\u201D';document.getElementById('qName').textContent=q.name;document.getElementById('qRole').textContent=q.role;document.getElementById('qFace').src='img/'+q.face;document.getElementById('qNum').textContent=i+1;wrap.style.opacity=1;},250);
+  [].forEach.call(document.querySelectorAll('#qDots .dot'),function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});
+  clearInterval(qt);qt=setInterval(function(){setQ((qi+1)%QS.length);},7000);}
+[].forEach.call(document.querySelectorAll('#qDots .dot'),function(b,j){b.addEventListener('click',function(){setQ(j);});});
+if(qEl)setQ(0);
+
+var track=document.getElementById('track'),fill=document.querySelector('#line i'),nav=document.getElementById('nav');
+var max=0,x=0,tx=0,raf=0,hooks=[];
+function size(){max=Math.max(0,track.scrollWidth-innerWidth);document.body.style.height=(max+innerHeight)+'px';tx=x=Math.min(scrollY,max);paint();}
+function paint(){track.style.transform='translateX('+(-x)+'px)';fill.style.width=(max?x/max*100:0)+'%';hooks.forEach(function(h){h(x);});hydrate();}
+function loop(){x+=(tx-x)*0.2;if(Math.abs(tx-x)<0.5)x=tx;paint();raf=x!==tx?requestAnimationFrame(loop):0;}
+addEventListener('scroll',function(){tx=Math.min(scrollY,max);if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
+addEventListener('resize',size);
+addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX);}},{passive:false});
+addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,PageDown:1,' ':1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(!d||/^(INPUT|BUTTON|A)$/.test(document.activeElement.tagName)&&e.key===' ')return;e.preventDefault();scrollBy({top:d*innerWidth*0.6,behavior:'smooth'});});
+function goTo(id){var el=document.getElementById(id);if(el)scrollTo({top:Math.min(el.offsetLeft,max),behavior:'smooth'});}
+[].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();goTo(a.getAttribute('data-go'));});});
+var first=track.firstElementChild;
+hooks.push(function(x){nav.classList.toggle('bar',x>first.offsetWidth-160);});
+var introMark=document.createElement('img');introMark.src='img/mark-color.png';introMark.alt='';introMark.setAttribute('aria-hidden','true');
+introMark.style.cssText='position:fixed;left:0;top:0;width:150px;height:150px;z-index:31;pointer-events:none;transform-origin:0 0;will-change:transform,opacity';document.body.appendChild(introMark);
+var navMark=document.getElementById('navMark'),veil=document.getElementById('veil'),introName=document.getElementById('introName');
+function intro(p){var e=p*p*(3-2*p),r=navMark.getBoundingClientRect(),s=1-e*(1-r.width/150),sx=innerWidth/2-75,sy=innerHeight*0.42-75;
+  introMark.style.transform='translate('+(sx+(r.left-sx)*e)+'px,'+(sy+(r.top-sy)*e)+'px) scale('+s+')';introMark.style.opacity=p>=1?0:1;navMark.style.opacity=p>=1?1:0;
+  veil.style.opacity=(0.86*(1-Math.min(1,p*1.6))).toFixed(3);introName.style.opacity=Math.max(0,1-p*3).toFixed(3);introName.style.transform='translateY('+(-p*60)+'px)';
+  nav.classList.toggle('onveil',p<0.6);}
+hooks.push(function(x){intro(Math.min(1,x/(innerWidth*0.35)));});
+size();if(location.hash==='#process')setTimeout(function(){goTo('process');},300);
+})();</script>
+</body></html>

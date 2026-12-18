@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steady Swell · Story</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Rubik+Mono+One&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap"><style>*{box-sizing:border-box}
+html,body{margin:0;background:#FBF4E6;color:#1B2A3A;font-family:'Inter',system-ui,sans-serif}
+a{color:inherit}
+.disp{font-family:'Rubik Mono One',sans-serif;font-weight:400;text-transform:uppercase}
+.hd{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;margin:0;line-height:1.05}
+.h2{font-size:clamp(30px,3.2vw,44px)}
+.lbl{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;white-space:nowrap;border:0;cursor:pointer;font-size:15px}
+.btn-o{background:#C2491A;color:#fff}
+.btn-c{background:#FBF4E6;color:#1B2A3A}
+.vbox{position:relative;overflow:hidden;container-type:size;background:#2368B8}
+.vbox iframe{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);transform:translate(-50%,-50%);border:0;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(27,42,58,.78) 0,rgba(27,42,58,.35) 30%,rgba(27,42,58,0) 55%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 32px;transition:background .3s,color .3s;color:#FBF4E6}
+nav.bar{background:#FBF4E6;color:#1B2A3A;box-shadow:0 1px 0 rgba(27,42,58,.08)}
+nav .links{display:flex;align-items:center;gap:22px}
+nav .links a.t{font-family:'Rubik Mono One',sans-serif;font-size:13px;text-decoration:none;text-transform:uppercase;padding:12px 4px}
+nav .logo{position:relative;display:block;height:44px;width:192px}
+nav .logo img{position:absolute;left:0;top:0;height:44px;width:auto;transition:opacity .3s}
+nav .lc{opacity:0} nav.bar .lc{opacity:1} nav.bar .lw{opacity:0}
+nav.hide-logo .logo img{opacity:0!important}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{display:flex;width:max-content;animation:tick 45s linear infinite;align-items:center}
+.ticker img{height:64px;width:auto;margin-right:90px;display:block}
+@media (prefers-reduced-motion:reduce){.ticker{animation:none}}
+.dot{width:44px;height:44px;border-radius:999px;border:2px solid #fff;cursor:pointer;background:transparent;padding:0}
+.dot.on{background:#fff}
+.tile{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;display:block;transition:opacity .3s}
+.tile .cap{position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:4px}
+.chip{font:600 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;border:2px solid #1B2A3A;cursor:pointer;background:#fff;color:#1B2A3A}
+.chip.on{background:#1B2A3A;color:#fff}
+.panel{width:100%}nav .logo{width:44px!important}nav .logo img{height:44px;width:44px}nav .btn{font-family:'Rubik Mono One',sans-serif;font-weight:400;font-size:13px;text-transform:uppercase;padding:14px 22px}nav .links a.t{font-size:13px}nav.onveil{color:#1B2A3A}</style></head>
+<body>
+<nav id="nav" class="bar" aria-label="Main"><a class="logo" id="homeLink" href="home-v.html" aria-label="Steady Swell Productions, home"><img id="navMark" src="img/mark-color.png" alt=""></a>
+<div class="links"><a class="t" id="storiesLink" href="stories-v.html">Stories</a><a class="btn btn-o" href="mailto:productions@steadyswell.com?subject=Let%E2%80%99s%20grab%20coffee&body=Hi%20Steady%20Swell%2C%20here%20is%20a%20bit%20about%20our%20story%3A%20">Grab coffee</a></div></nav>
+<main>
+<section style="background:#1B2A3A;padding:110px 56px 56px;color:#FBF4E6">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+<a id="back" href="stories-v.html" style="font-weight:600;text-decoration:none">← All stories</a>
+<div id="player" class="vbox" data-mode="full" style="aspect-ratio:16/9;width:100%;border-radius:32px;container-type:size"></div>
+</div></section>
+<section style="background:#FBF4E6;padding:64px 56px">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:16px"><span id="genre" class="lbl" style="color:#C2491A"></span><h1 id="name" class="disp" style="margin:0;font-size:clamp(34px,5vw,72px);line-height:.95"></h1><span id="project" class="hd" style="font-size:26px;font-weight:700"></span><p id="desc" style="margin:0;font-size:19px;line-height:1.55;color:#4A5868;max-width:640px"></p></div>
+<a id="next" class="tile" href="#" style="height:220px;background:#2368B8"><div id="nextVid" class="vbox" style="position:absolute;inset:0;background:transparent"></div><div class="shade"></div><span class="cap"><span class="lbl" style="font-size:12px">Next story →</span><strong id="nextName" class="hd" style="font-size:24px"></strong></span></a>
+</div></section><section id="coffee" class="panel" style="min-height:60vh;background:#C2491A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:96px 32px;">
+<h2 class="hd" style="font-size:clamp(44px,5vw,76px)">Let's grab coffee.</h2>
+<p style="margin:0;font-size:19px">Tell Steady Swell your story.</p>
+<a class="btn btn-c disp" href="mailto:productions@steadyswell.com?subject=Let%E2%80%99s%20grab%20coffee&body=Hi%20Steady%20Swell%2C%20here%20is%20a%20bit%20about%20our%20story%3A%20" style="font-size:18px;padding:18px 32px">Grab coffee</a>
+<span style="font-size:15px">Email <a href="mailto:productions@steadyswell.com" style="color:#fff">productions@steadyswell.com</a> · or call <a href="tel:+16266885899" style="color:#fff">(626) 688-5899</a></span></section><footer class="panel" style="min-height:50vh;background:#1B2A3A;color:#FBF4E6;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:96px 56px 72px;">
+<img src="img/mark-color.png" alt="Steady Swell Productions" style="height:52px;width:52px;align-self:flex-start">
+<p class="hd" style="font-size:26px;font-weight:700;max-width:520px">Good stories of good people doing good things.</p>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:16px"><a href="tel:+16266885899">(626) 688-5899</a><a href="mailto:productions@steadyswell.com">productions@steadyswell.com</a></div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;font-size:15px"><a href="https://www.instagram.com/steadyswellproductions/reels/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/steadyswell" target="_blank" rel="noopener">LinkedIn</a><a href="https://vimeo.com/steadyswell" target="_blank" rel="noopener">Vimeo</a></div></footer></main>
+<script>(function(){
+function vurl(id,h,mode){var p=h?('h='+h+'&'):'';return 'https://player.vimeo.com/video/'+id+'?'+p+(mode==='loop'?'background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1':mode==='sound'?'autoplay=1&loop=1&muted=0&controls=0&title=0&byline=0&portrait=0&dnt=1':'autoplay=0&title=0&byline=0&portrait=0&dnt=1');}
+var vids=[].slice.call(document.querySelectorAll('[data-vimeo]'));
+function vpage(id,h){return 'https://vimeo.com/'+id+(h?'/'+h:'');}
+var HOVER=!(window.matchMedia&&matchMedia('(hover: none)').matches);
+function hydrate(){vids.forEach(function(el){if(el._f)return;el._f=1;var full=el.getAttribute('data-mode')==='full',clip=el.getAttribute('data-clip');
+  if(clip&&/\.jpg$/.test(clip)){var im=document.createElement('img');im.src='img/'+clip;im.alt=el.getAttribute('data-title')||'';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';el.insertBefore(im,el.firstChild);clip=null;}if(clip){var v=document.createElement('video');v.src='img/'+clip;v.poster='img/'+el.getAttribute('data-poster');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
+    v.setAttribute('aria-label',(el.getAttribute('data-title')||'Story')+' clip');v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';el.insertBefore(v,el.firstChild);
+    if(full||!HOVER||el.getAttribute('data-auto')){v.autoplay=true;v.play().catch(function(){});}
+    else{var host=el.closest('.tile,article,.panel')||el;host.addEventListener('mouseenter',function(){v.play().catch(function(){});});host.addEventListener('mouseleave',function(){v.pause();});host.addEventListener('focusin',function(){v.play().catch(function(){});});host.addEventListener('focusout',function(){v.pause();});}}
+  if(full){var w=document.createElement('div');w.style.cssText='position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1';
+    var a=document.createElement('a');a.className='btn btn-c';a.href=vpage(el.getAttribute('data-vimeo'),el.getAttribute('data-h'));a.target='_blank';a.rel='noopener';a.textContent='Watch the full film on Vimeo ↗';w.appendChild(a);
+    if(!clip){w.style.bottom='auto';w.style.top='50%';w.style.transform='translate(-50%,-50%)';}el.appendChild(w);}});}
+var W=['people','universities','non-profits','brands','organizations','companies'],wi=0,word=document.getElementById('word');
+if(word)setInterval(function(){word.style.opacity=0;word.style.transform='translateY(-8px)';setTimeout(function(){wi=(wi+1)%W.length;word.textContent=W[wi];word.style.transform='translateY(8px)';requestAnimationFrame(function(){word.style.opacity=1;word.style.transform='translateY(0)';});},300);},2600);
+var QS=[{"q": "Nelson\u2019s professionalism, clear communication, and attention to detail made the entire process very smooth.", "name": "Nathan Ingalls", "role": "Video Producer, BDI Agency", "face": "face-nathan.png"}, {"q": "I also appreciated the safe space they created to work in.", "name": "Justin Sapp", "role": "Founder, Sapp Stories", "face": "face-justin.png"}, {"q": "The end result was better than I imagined and I couldn\u2019t be happier with the results!", "name": "Mackenzie Ellis", "role": "Founder, Mackenzie James Co.", "face": "face-mackenzie.png"}];
+var qi=0,qEl=document.getElementById('quote'),qt;
+function setQ(i){if(!qEl)return;qi=i;var wrap=document.getElementById('qWrap');wrap.style.opacity=0;
+  setTimeout(function(){var q=QS[i];qEl.textContent='\u201C'+q.q+'\u201D';document.getElementById('qName').textContent=q.name;document.getElementById('qRole').textContent=q.role;document.getElementById('qFace').src='img/'+q.face;document.getElementById('qNum').textContent=i+1;wrap.style.opacity=1;},250);
+  [].forEach.call(document.querySelectorAll('#qDots .dot'),function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});
+  clearInterval(qt);qt=setInterval(function(){setQ((qi+1)%QS.length);},7000);}
+[].forEach.call(document.querySelectorAll('#qDots .dot'),function(b,j){b.addEventListener('click',function(){setQ(j);});});
+if(qEl)setQ(0);
+
+var D=[{"id": "1064780609", "name": "Bailey Wilson", "project": "APU Cultivating Impact", "genre": "Branded", "desc": "An APU alum putting what her professors taught her to work, leading her growing a\u00e7a\u00ed bowl company, Bondi Bowls.", "clip": "bailey-still.jpg", "poster": "bailey-still.jpg"}, {"id": "1064771480", "name": "Erick Quintanilla", "project": "APU Cultivating Impact", "genre": "Branded", "desc": "An Azusa Pacific alum who has spent his career supporting underserved students through his band class.", "clip": "erick-still.jpg", "poster": "erick-still.jpg"}, {"id": "1064483110", "name": "Josh Holm", "project": "APU Cultivating Impact", "genre": "Branded", "desc": "An APU alum building his own fashion brand, Castles &amp; Queens.", "clip": "josh-still.jpg", "poster": "josh-still.jpg"}, {"id": "1064790141", "name": "Mackenzie James Co.", "project": "Our Services", "genre": "Documentary", "desc": "How Mackenzie James Co. helps corporate clients be as successful as possible.", "clip": "", "poster": ""}, {"id": "1085135512", "name": "LACoFD", "project": "Making Heroes \u00b7 Academy Class 176", "genre": "Documentary", "desc": "Honoring Class 176 as they finish training to join the Los Angeles County Fire Department, through their final fire night.", "clip": "", "poster": ""}, {"id": "1065933208", "name": "Sapp Stories", "project": "Courage", "genre": "Documentary", "desc": "From the Sapp Stories series with Justin Matthew Sapp.", "clip": "", "poster": ""}, {"id": "1064950004", "name": "Star of Hope Mission", "project": "A spot with BDI", "genre": "Branded", "desc": "A spot for Star of Hope Mission, made with BDI.", "clip": "", "poster": ""}, {"id": "1065319108", "name": "Ixchel Triangle", "project": "Madson Bike Colab Bag", "genre": "Branded", "desc": "A product spot for the Madson bike colab bag.", "clip": "", "poster": ""}];var P=new URLSearchParams(location.search);var s=Math.max(0,Math.min(D.length-1,parseInt(P.get('s')||'0',10)||0));var from=P.get('from')==='h'?'h':'v';
+var d=D[s],n=D[(s+1)%D.length];
+document.title=d.name+' · Steady Swell';
+document.getElementById('genre').textContent=d.genre;document.getElementById('name').textContent=d.name;document.getElementById('project').textContent=d.project;
+var tmp=document.createElement('textarea');tmp.innerHTML=d.desc;document.getElementById('desc').textContent=tmp.value;
+var pl=document.getElementById('player');pl.setAttribute('data-vimeo',d.id);if(d.clip){pl.setAttribute('data-clip',d.clip);pl.setAttribute('data-poster',d.poster);}pl.setAttribute('data-title',d.name+' film');
+var nv=document.getElementById('nextVid');nv.setAttribute('data-vimeo',n.id);if(n.clip){nv.setAttribute('data-clip',n.clip);nv.setAttribute('data-poster',n.poster);}nv.setAttribute('data-title',n.name+' loop');
+document.getElementById('nextName').textContent=n.name;document.getElementById('next').href='case.html?s='+((s+1)%D.length)+'&from='+from;
+['homeLink','storiesLink','procLink','back'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=a.getAttribute('href').replace('-v.html','-'+from+'.html');});
+vids=[].slice.call(document.querySelectorAll('[data-vimeo]'));hydrate();addEventListener('scroll',hydrate,{passive:true});
+
+})();</script>
+</body></html>
